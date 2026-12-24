@@ -1,0 +1,17 @@
+import { ChevronRight, FileSpreadsheet, Link2, SlidersHorizontal, ShieldCheck, Info, GitCompare, ClipboardCheck } from 'lucide-react';
+
+const sections = [
+  { icon: FileSpreadsheet, title: 'Supported files and limits', body: 'Only UTF-8 CSV (and plain text with comma-separated values) is supported. Excel and PDF are not supported. Maximum file size is 2 MB, 5,000 data rows and 50 columns per dataset. Files are parsed in memory on the server; no uploaded file is written to disk.' },
+  { icon: GitCompare, title: 'Reconciliation workflow', body: 'Name the job, upload both datasets, preview the first rows, map differently named columns, choose a unique identifier, select fields to compare, configure normalization, then run. You can step backward at any time without losing your inputs.' },
+  { icon: Link2, title: 'Column mapping and identifiers', body: 'Dataset A columns are mapped to Dataset B columns, so “Employee ID” can match “EMP_ID”. The unique identifier must be mapped in both datasets. Rows with an empty identifier are counted as invalid; identifiers appearing more than once are counted as duplicates and are never silently overwritten.' },
+  { icon: SlidersHorizontal, title: 'Normalization options', body: 'Whitespace trimming and case-insensitive text comparison are enabled by default. Original values are always preserved alongside normalized values for reporting. Leading zeros are preserved as text; numeric comparison must be explicitly selected through the API options.numericFields array.' },
+  { icon: ClipboardCheck, title: 'Comparison and counting rules', body: 'Records are indexed in JavaScript Maps (O(n+m)). Categories are matched, field mismatch, missing in A, missing in B, duplicate identifier and invalid identifier. Match rate = matched ÷ (matched + field mismatches) × 100 over eligible unique pairs only, and is 0 when there are no eligible pairs.' },
+  { icon: ShieldCheck, title: 'Privacy and data handling', body: 'Uploaded CSV content is parsed in memory. Parsed rows are stored in MongoDB under your account so reports remain reproducible. Other accounts cannot read your jobs. Export filenames and report content are generated server-side; CSV formula characters are escaped to prevent spreadsheet injection.' },
+  { icon: Info, title: 'Limitations', body: 'There is no Excel/PDF parsing, no fuzzy matching, no real-time sync with external systems, and no automatic resolution — a person must review and resolve each discrepancy. Large datasets beyond the documented limits should be split before upload.' },
+];
+export default function Help() {
+  return <div className="mx-auto max-w-4xl space-y-5">
+    <div className="card bg-brand-900 p-8 text-white"><p className="text-xs font-bold uppercase tracking-widest text-purple-300">Documentation</p><h1 className="mt-2 text-3xl font-extrabold">How ReconcileIQ works</h1><p className="mt-2 max-w-2xl text-brand-100/80">A practical guide to CSV reconciliation, normalization and discrepancy resolution.</p></div>
+    <div className="card divide-y divide-slate-100 overflow-hidden">{sections.map(({ icon: Icon, title, body }) => <details key={title} className="group px-6 py-4"><summary className="flex cursor-pointer list-none items-center gap-3 font-bold text-brand-900"><span className="rounded-xl bg-brand-50 p-2 text-brand-600"><Icon size={17} /></span>{title}<ChevronRight size={16} className="ml-auto text-slate-400 transition group-open:rotate-90" /></summary><p className="mt-3 pl-[52px] text-sm leading-relaxed muted">{body}</p></details>)}</div>
+  </div>;
+}
